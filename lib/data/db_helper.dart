@@ -1,6 +1,8 @@
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
+import 'demo_seeder.dart';
+
 class DbHelper {
   // Singleton : une seule connexion pour toute l'application
   DbHelper._();
@@ -16,7 +18,10 @@ class DbHelper {
       path,
       version: 1,
       onConfigure: (db) => db.execute('PRAGMA foreign_keys = ON'),
-      onCreate: _createTables,
+      onCreate: (db, version) async {
+        await _createTables(db, version);
+        await DemoSeeder.seed(db);
+      },
     );
   }
 
