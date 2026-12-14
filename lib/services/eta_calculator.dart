@@ -18,7 +18,7 @@ class StopEta {
 class EtaCalculator {
   static const Duration antiSpamWindow = Duration(minutes: 2);
   static const Duration reportMaxAge = Duration(minutes: 60);
-
+  
   static List<StopEta> compute({
     required List<BusStop> stops,
     Report? report,
