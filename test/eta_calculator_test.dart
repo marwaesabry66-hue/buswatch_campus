@@ -20,7 +20,7 @@ void main() {
     createdAt: DateTime(2026, 12, 13, 8, 10),
   );
 
-  test('ETA cumulatif depuis le signalement', () {
+  test('ETA cumulatif depuis le signalement (exemple du cahier)', () {
     final r = EtaCalculator.compute(
       stops: stops,
       report: report,
